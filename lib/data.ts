@@ -38,6 +38,8 @@ export type Role = {
   position: string;
   place: string;
   period: string;
+  /** When it began, as "YYYY" or "YYYY-MM". Orders the Journey timeline. */
+  start: string;
   /** Short label for the left gutter, e.g. "2025 – now" */
   gutter: string;
   points: string[];
@@ -49,6 +51,7 @@ export const experience: Role[] = [
     position: "Full-stack developer",
     place: "Islamabad",
     period: "August 2025 – present",
+    start: "2025-08",
     gutter: "2025 – now",
     points: [
       "Build and maintain full-stack web applications with retrieval-augmented AI features, so users can search, ask questions of, and generate content from a product’s own data instead of a generic model.",
@@ -61,6 +64,7 @@ export const experience: Role[] = [
     position: "Web developer intern",
     place: "Peshawar",
     period: "June 2024 – September 2024",
+    start: "2024-06",
     gutter: "2024",
     points: [
       "Built an interactive React application from scratch over the course of the internship, taking it from empty repository to working product.",
@@ -196,6 +200,8 @@ export type Study = {
   qualification: string;
   place: string;
   gutter: string;
+  /** When it began, as "YYYY" or "YYYY-MM". Orders the Journey timeline. */
+  start: string;
 };
 
 export const education: Study[] = [
@@ -204,12 +210,14 @@ export const education: Study[] = [
     qualification: "BSc, Computer Systems Engineering",
     place: "Peshawar",
     gutter: "2021 – 2025",
+    start: "2021",
   },
   {
     institution: "HCCS Educational System",
     qualification: "Pre-engineering",
     place: "Rawalpindi",
     gutter: "2020 – 2021",
+    start: "2020",
   },
 ];
 
@@ -227,6 +235,54 @@ export const certifications: Certificate[] = [
     url: "",
   },
 ];
+
+export type JourneyStep = {
+  start: string;
+  title: string;
+  org: string;
+  when: string;
+  kind: "Study" | "Course" | "Work";
+  points: string[];
+};
+
+/**
+ * Everything above on one timeline, newest first (reverse chronological). Courses that belong on the
+ * timeline but aren't a degree or a job go in `courses`.
+ */
+const courses: JourneyStep[] = [
+  {
+    start: "2023-09",
+    title: "Full Stack Development",
+    org: "Saylani",
+    when: "September 2023 – September 2024",
+    kind: "Course",
+    points: [],
+  },
+];
+
+export const journey: JourneyStep[] = [
+  ...education.map(
+    (s): JourneyStep => ({
+      start: s.start,
+      title: s.qualification,
+      org: `${s.institution} · ${s.place}`,
+      when: s.gutter,
+      kind: "Study",
+      points: [],
+    }),
+  ),
+  ...experience.map(
+    (r): JourneyStep => ({
+      start: r.start,
+      title: r.position,
+      org: `${r.company} · ${r.place}`,
+      when: r.period,
+      kind: "Work",
+      points: r.points,
+    }),
+  ),
+  ...courses,
+].sort((a, b) => b.start.localeCompare(a.start));
 
 export type Focus = { title: string; body: string };
 

@@ -4,9 +4,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   certifications,
   coursework,
-  education,
-  experience,
   focus,
+  journey,
   projects,
   sections,
   site,
@@ -145,57 +144,32 @@ function Focus() {
   );
 }
 
-type Step = {
-  title: string;
-  org: string;
-  when: string;
-  kind: "Study" | "Work";
-  points: string[];
-};
-
 function Journey() {
-  // Oldest first, as a timeline reads.
-  const steps: Step[] = [
-    ...[...education].reverse().map(
-      (s): Step => ({
-        title: s.qualification,
-        org: `${s.institution} · ${s.place}`,
-        when: s.gutter,
-        kind: "Study",
-        points: [],
-      }),
-    ),
-    ...[...experience].reverse().map(
-      (r): Step => ({
-        title: r.position,
-        org: `${r.company} · ${r.place}`,
-        when: r.period,
-        kind: "Work",
-        points: r.points,
-      }),
-    ),
-  ];
-
   return (
     <Section
       id="journey"
       title="Journey"
-      description="Study and work, in the order it happened."
+      description="Study and work, most recent first."
     >
       <ol className="relative pl-10">
         <span
           aria-hidden="true"
-          className="absolute top-6 bottom-6 left-[15px] w-[2px] bg-rule-strong"
+          className="absolute top-3 bottom-6 left-[15px] w-[2px] bg-rule-strong"
         />
-        {steps.map((step, i) => (
-          <li key={step.title + step.when} className={`relative ${i ? "mt-8" : ""}`}>
-            <span
-              aria-hidden="true"
-              className="absolute top-[22px] -left-[35px] grid size-5 place-items-center"
-            >
-              <img src="/textures/marker.png" alt="" width={10} height={10} className="size-[10px]" />
-            </span>
-            <article className="panel p-6 md:p-8">
+        {journey.map((step, i) => (
+          <li key={step.title + step.start} className={i ? "mt-10" : ""}>
+            <div className="relative flex h-6 items-center">
+              <span
+                aria-hidden="true"
+                className="absolute top-[2px] -left-[35px] grid size-5 place-items-center"
+              >
+                <img src="/textures/marker.png" alt="" width={10} height={10} className="size-[10px]" />
+              </span>
+              <time dateTime={step.start} className="eyebrow">
+                {step.start.slice(0, 4)}
+              </time>
+            </div>
+            <article className="panel mt-3 p-6 md:p-8">
               <Texture src={cardTextures[i % cardTextures.length]} className="object-right" />
               <div className="relative flex flex-col-reverse gap-2 md:flex-row md:items-start md:justify-between md:gap-8">
                 <div className="max-w-[36rem]">
