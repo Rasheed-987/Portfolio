@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Palette. Light mode is a cool grey-green paper with a green-black ink and a
+   single deep emerald for anything you can act on. Dark mode inverts to a
+   near-black green with a mint accent. Change the six values in each block to
+   recolour the whole site.
+--------------------------------------------------------------------------- */
+:root {
+  --paper: #edf0ec;
+  --raised: #f8faf7;
+  --ink: #121a16;
+  --ink-soft: #46544e;
+  --rule: #cdd5cd;
+  --accent: #0c6448;
+  --accent-soft: #0c644814;
+}
+
+.dark {
+  --paper: #0e1311;
+  --raised: #161d1a;
+  --ink: #e7ece7;
+  --ink-soft: #94a29b;
+  --rule: #28322e;
+  --accent: #4ad9a4;
+  --accent-soft: #4ad9a41f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: "Literata Variable", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Anchor targets clear the sticky top bar */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Links. A thin rule that thickens and takes the accent on hover, instead of
+   a colour change alone.
+--------------------------------------------------------------------------- */
+@utility link {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color 160ms ease, text-decoration-color 160ms ease,
+    text-decoration-thickness 160ms ease;
+
+  &:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   One orchestrated page-load reveal, used only in the opening block.
+--------------------------------------------------------------------------- */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.settle {
+  animation: settle 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .settle {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+}
