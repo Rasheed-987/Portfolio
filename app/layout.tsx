@@ -2,11 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { site } from "@/lib/data";
 
 // Fonts are self-hosted from npm, so there is no request to Google at build
-// time or in the browser. Swap these two imports (and the font-family values
-// in globals.css) to change typefaces.
-import "@fontsource-variable/bricolage-grotesque/wght.css";
-import "@fontsource-variable/literata/wght.css";
-import "@fontsource-variable/literata/wght-italic.css";
+// time or in the browser. Swap these imports (and the font-family values in
+// globals.css) to change typefaces. Fraunces "full" carries the WONK axis.
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/manrope/wght.css";
 import "./globals.css";
 
 const description = `${site.role} in ${site.location}. Full-stack web applications, AI-integrated products, and the infrastructure that ships them.`;
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#edf0ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1311" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1520" },
   ],
 };
 

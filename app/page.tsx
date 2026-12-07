@@ -1,13 +1,14 @@
-import { Record } from "@/components/Record";
 import { Section } from "@/components/Section";
-import { SideIndex } from "@/components/SideIndex";
+import { Texture, cardTextures } from "@/components/Texture";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   certifications,
   coursework,
   education,
   experience,
+  focus,
   projects,
+  sections,
   site,
   skills,
 } from "@/lib/data";
@@ -16,36 +17,55 @@ export default function Page() {
   return (
     <>
       <a
-        href="#intro"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:rounded-md focus:bg-raised focus:px-4 focus:py-2"
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-4 focus:z-50 focus:bg-raised focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
 
-      <SideIndex />
-
-      <header className="sticky top-0 z-20 flex justify-end bg-paper/75 px-4 py-3 backdrop-blur-sm md:px-8">
-        <ThemeToggle />
-      </header>
-
-      <main className="mx-auto max-w-[54rem] px-6 pb-16 md:px-12">
-        <Intro />
-
-        <div className="mt-24 space-y-24 md:mt-32 md:space-y-32">
-          <Work />
+      <div id="top" className="mx-auto max-w-[1100px] px-5 pt-8 pb-20 md:px-8 md:pt-32 md:pb-40">
+        <TopBar />
+        <main>
+          <Intro />
+          <Focus />
+          <Journey />
           <Projects />
           <Skills />
-          <Education />
-          <Contact />
-        </div>
+        </main>
+      </div>
 
-        <Footer />
-      </main>
+      <Footer />
     </>
   );
 }
 
 /* -------------------------------------------------------------------------- */
+
+function TopBar() {
+  return (
+    <div className="flex h-9 items-center justify-between gap-6">
+      <a href="#top" className="eyebrow link-underline tracking-[0.1em]">
+        {site.name}
+      </a>
+      <div className="flex items-center gap-4">
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-6">
+            {sections
+              .filter((s) => s.id !== "about")
+              .map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} className="eyebrow link-underline">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </div>
+  );
+}
 
 function Intro() {
   const { github, linkedin, resume } = site.links;
@@ -56,121 +76,194 @@ function Intro() {
   ].filter((l) => l.url);
 
   return (
-    <div id="intro" className="pt-10 md:pt-16">
-      <h1
-        className="settle font-display text-[clamp(3rem,11vw,5.75rem)] font-extrabold leading-[0.88] tracking-[-0.04em]"
-        style={{ animationDelay: "40ms" }}
-      >
-        {site.name.split(" ").map((word) => (
-          <span key={word} className="block">
-            {word}
-          </span>
-        ))}
-      </h1>
-
-      <p
-        className="settle mt-7 font-display text-xl tracking-[-0.01em] md:text-[1.375rem]"
-        style={{ animationDelay: "140ms" }}
-      >
-        {site.role} in {site.location}
-      </p>
-
-      <p
-        className="settle mt-6 max-w-[64ch] text-[1.0625rem] leading-[1.75]"
-        style={{ animationDelay: "240ms" }}
-      >
-        {site.intro}
-      </p>
-
-      <ul
-        className="settle mt-9 flex flex-wrap items-center gap-x-7 gap-y-2.5 text-[0.9375rem]"
-        style={{ animationDelay: "340ms" }}
-      >
-        <li>
-          <a className="link" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </li>
-        {elsewhere.map((l) => (
-          <li key={l.label}>
-            <a
-              className="link"
-              href={l.url}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              {l.label}
-              <Ext />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section id="about" aria-labelledby="about-heading" className="pt-6 md:pt-8">
+      <div className="panel p-6 sm:p-10 md:p-12">
+        <Texture src="/textures/header.png" opacity={0.8} className="object-right" />
+        <div className="relative max-w-[42rem]">
+          <p className="meta settle">
+            {site.role} · {site.location}
+          </p>
+          <h1
+            id="about-heading"
+            className="settle serif mt-3 text-[clamp(2.5rem,8vw,3.75rem)] leading-[1] text-ink"
+            style={{ animationDelay: "60ms" }}
+          >
+            {site.name}
+          </h1>
+          <p
+            className="settle mt-4 text-[1.0625rem] leading-7 text-ink-soft md:text-lg"
+            style={{ animationDelay: "140ms" }}
+          >
+            {site.intro}
+          </p>
+          <ul
+            className="settle mt-8 flex flex-wrap items-center gap-x-6 gap-y-3"
+            style={{ animationDelay: "220ms" }}
+          >
+            <li>
+              <a href={`mailto:${site.email}`} className="eyebrow link-underline">
+                Get in touch <Arrow />
+              </a>
+            </li>
+            {elsewhere.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="text-xs font-normal uppercase leading-4 tracking-[0.05em] text-ink-muted link-underline hover:text-accent"
+                >
+                  {l.label} <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 
-function Work() {
+function Focus() {
   return (
-    <Section id="work" title="Work">
-      <div className="divide-y divide-rule">
-        {experience.map((role) => (
-          <article key={role.company} className="py-10 first:pt-0 last:pb-0">
-            <Record gutter={role.gutter}>
-              <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.01em]">
-                {role.position}
-              </h3>
-              <p className="mt-0.5 text-[0.9375rem] text-ink-soft">
-                {role.company}, {role.place}
-              </p>
-              <div className="mt-4 max-w-[66ch] space-y-3.5 leading-[1.75]">
-                {role.points.map((point) => (
-                  <p key={point}>{point}</p>
-                ))}
-              </div>
-            </Record>
-          </article>
+    <Section
+      id="focus"
+      title="What I own end to end"
+      description="Web applications from the database to the interface to the deploy."
+      ruled={false}
+    >
+      <ol className="hairline-grid md:grid-cols-3">
+        {focus.map((item, i) => (
+          <li key={item.title} className="bg-raised p-7 md:p-9">
+            <CellNumber n={i + 1} />
+            <h3 className="serif text-2xl leading-[2.0625rem] text-ink">{item.title}</h3>
+            <p className="mt-3 text-base leading-6 text-ink-soft">{item.body}</p>
+          </li>
         ))}
-      </div>
+      </ol>
+    </Section>
+  );
+}
+
+type Step = {
+  title: string;
+  org: string;
+  when: string;
+  kind: "Study" | "Work";
+  points: string[];
+};
+
+function Journey() {
+  // Oldest first, as a timeline reads.
+  const steps: Step[] = [
+    ...[...education].reverse().map(
+      (s): Step => ({
+        title: s.qualification,
+        org: `${s.institution} · ${s.place}`,
+        when: s.gutter,
+        kind: "Study",
+        points: [],
+      }),
+    ),
+    ...[...experience].reverse().map(
+      (r): Step => ({
+        title: r.position,
+        org: `${r.company} · ${r.place}`,
+        when: r.period,
+        kind: "Work",
+        points: r.points,
+      }),
+    ),
+  ];
+
+  return (
+    <Section
+      id="journey"
+      title="Journey"
+      description="Study and work, in the order it happened."
+    >
+      <ol className="relative pl-10">
+        <span
+          aria-hidden="true"
+          className="absolute top-6 bottom-6 left-[15px] w-[2px] bg-rule-strong"
+        />
+        {steps.map((step, i) => (
+          <li key={step.title + step.when} className={`relative ${i ? "mt-8" : ""}`}>
+            <span
+              aria-hidden="true"
+              className="absolute top-[22px] -left-[35px] grid size-5 place-items-center"
+            >
+              <img src="/textures/marker.png" alt="" width={10} height={10} className="size-[10px]" />
+            </span>
+            <article className="panel p-6 md:p-8">
+              <Texture src={cardTextures[i % cardTextures.length]} className="object-right" />
+              <div className="relative flex flex-col-reverse gap-2 md:flex-row md:items-start md:justify-between md:gap-8">
+                <div className="max-w-[36rem]">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <h3 className="serif text-2xl leading-8 text-ink">{step.title}</h3>
+                    <span className="tag">{step.kind}</span>
+                  </div>
+                  <p className="mt-1 text-[0.9375rem] leading-6 font-normal text-ink-muted">
+                    {step.org}
+                  </p>
+                  {step.points.length ? (
+                    <div className="mt-3 space-y-2 text-base leading-6 text-ink-soft">
+                      {step.points.map((point) => (
+                        <p key={point}>{point}</p>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+                <p className="meta shrink-0 md:pt-2">{step.when}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }
 
 function Projects() {
   return (
-    <Section id="projects" title="Projects">
-      <div className="divide-y divide-rule">
-        {projects.map((project) => (
-          <article key={project.title} className="py-10 first:pt-0 last:pb-0">
-            <Record
-              gutter={
-                <ul className="flex flex-wrap gap-x-3 gap-y-0.5 md:block">
-                  {project.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              }
-            >
-              <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.01em]">
+    <Section
+      id="projects"
+      title="Projects"
+      description="Client platforms, SaaS tools, and a machine-learning model put in front of users."
+    >
+      <div className="space-y-8">
+        {projects.map((project, i) => (
+          <article key={project.title} className="panel p-6 md:p-8">
+            <Texture
+              src={cardTextures[(i + 2) % cardTextures.length]}
+              className="object-right"
+            />
+            <div className="relative max-w-[42rem]">
+              <p className="meta">{project.tagline}</p>
+              <h3 className="serif mt-2 text-2xl leading-8 text-ink">
                 {project.url ? (
                   <a
-                    className="link"
                     href={project.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`${project.title} — ${project.urlLabel ?? "visit"}`}
+                    aria-label={`${project.title} (${project.urlLabel ?? "visit"})`}
+                    className="link-underline hover:text-accent"
                   >
-                    {project.title}
-                    <Ext />
+                    {project.title} <Arrow />
                   </a>
                 ) : (
                   project.title
                 )}
               </h3>
-              <p className="mt-0.5 text-[0.9375rem] text-ink-soft">
-                {project.tagline}
-              </p>
-              <p className="mt-4 max-w-[66ch] leading-[1.75]">{project.body}</p>
-            </Record>
+              <p className="mt-3 text-base leading-6 text-ink-soft">{project.body}</p>
+              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Built with">
+                {project.stack.map((item) => (
+                  <li key={item} className="tag">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>
@@ -180,153 +273,165 @@ function Projects() {
 
 function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <div className="space-y-6">
-        {skills.map((group) => (
-          <Record key={group.label} gutter={group.label}>
-            <p className="max-w-[62ch] leading-[1.75]">
-              {group.items.join(", ")}
+    <Section
+      id="skills"
+      title="Skills"
+      description="Grouped by where they sit in the stack."
+    >
+      <ol className="hairline-grid sm:grid-cols-2 md:grid-cols-3">
+        {skills.map((group, i) => (
+          <li key={group.label} className="bg-raised p-7 md:p-9">
+            <CellNumber n={i + 1} />
+            <h3 className="serif text-2xl leading-[2.0625rem] text-ink">{group.label}</h3>
+            <p className="mt-3 text-base leading-6 text-ink-soft">
+              {group.items.join(" · ")}
             </p>
-          </Record>
+          </li>
         ))}
-      </div>
-    </Section>
-  );
-}
+      </ol>
 
-function Education() {
-  return (
-    <Section id="education" title="Education">
-      <div className="space-y-10">
-        {education.map((study) => (
-          <Record key={study.institution} gutter={study.gutter}>
-            <h3 className="font-display text-[1.0625rem] font-semibold tracking-[-0.01em]">
-              {study.qualification}
-            </h3>
-            <p className="mt-0.5 text-[0.9375rem] text-ink-soft">
-              {study.institution}, {study.place}
-            </p>
-          </Record>
-        ))}
-
-        <Record gutter="Coursework">
-          <p className="max-w-[62ch] leading-[1.75]">
-            {coursework.join(", ")}
-          </p>
-        </Record>
-
-        <Record gutter="Certificates">
-          <ul className="space-y-1 leading-[1.75]">
+      <div className="hairline-grid mt-8 md:grid-cols-2">
+        <div className="bg-raised p-7 md:p-9">
+          <h3 className="serif text-2xl leading-[2.0625rem] text-ink">Certificates</h3>
+          <ul className="mt-4 space-y-3">
             {certifications.map((cert) => (
-              <li key={cert.title}>
+              <li key={cert.title} className="text-base leading-6 text-ink-soft">
                 {cert.url ? (
                   <a
-                    className="link"
                     href={cert.url}
                     target="_blank"
                     rel="noreferrer noopener"
+                    className="link-underline hover:text-accent"
                   >
-                    {cert.title}
-                    <Ext />
+                    {cert.title} <Arrow />
                   </a>
                 ) : (
                   cert.title
                 )}
-                {cert.detail ? (
-                  <span className="text-ink-soft"> — {cert.detail}</span>
-                ) : null}
+                {cert.detail ? <span className="meta mt-1 block">{cert.detail}</span> : null}
               </li>
             ))}
           </ul>
-        </Record>
-      </div>
-    </Section>
-  );
-}
-
-function Contact() {
-  const { github, linkedin } = site.links;
-
-  return (
-    <Section id="contact" title="Contact">
-      <div className="space-y-6">
-        <Record gutter="Email">
-          <a className="link" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </Record>
-        <Record gutter="Phone">
-          <a className="link" href={`tel:${site.phoneHref}`}>
-            {site.phone}
-          </a>
-        </Record>
-        {github || linkedin ? (
-          <Record gutter="Elsewhere">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1.5">
-              {github ? (
-                <li>
-                  <a
-                    className="link"
-                    href={github}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    GitHub
-                    <Ext />
-                  </a>
-                </li>
-              ) : null}
-              {linkedin ? (
-                <li>
-                  <a
-                    className="link"
-                    href={linkedin}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    LinkedIn
-                    <Ext />
-                  </a>
-                </li>
-              ) : null}
-            </ul>
-          </Record>
-        ) : null}
-        <Record gutter="Status">
-          <p className="max-w-[58ch] leading-[1.75]">{site.availability}</p>
-        </Record>
+        </div>
+        <div className="bg-raised p-7 md:p-9">
+          <h3 className="serif text-2xl leading-[2.0625rem] text-ink">Coursework</h3>
+          <ul className="mt-4 space-y-3">
+            {coursework.map((item) => (
+              <li key={item} className="text-base leading-6 text-ink-soft">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );
 }
 
 function Footer() {
+  const { github, linkedin, resume } = site.links;
+  const connect = [
+    { label: "GitHub", url: github },
+    { label: "LinkedIn", url: linkedin },
+    { label: "Résumé", url: resume },
+  ].filter((l) => l.url);
+
+  const footerLink =
+    "text-xs font-normal uppercase leading-4 tracking-[0.05em] text-ink-muted link-underline hover:text-accent";
+
   return (
-    <footer className="mt-20 border-t border-rule pt-7 md:mt-24">
-      <p className="font-display text-[0.8125rem] leading-6 text-ink-soft">
-        Built with Next.js, set in Bricolage Grotesque and Literata.
-        <span className="block">
-          © {new Date().getFullYear()} {site.name}
-        </span>
-      </p>
+    <footer
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="relative overflow-hidden border-t border-rule-strong bg-sunken"
+    >
+      <Texture src="/textures/footer.png" opacity={0.7} mobile className="object-bottom" />
+      <div className="relative mx-auto max-w-[1100px] px-5 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-6">
+            <h2
+              id="contact-heading"
+              className="serif text-3xl leading-9 font-medium text-ink"
+            >
+              {site.name}
+            </h2>
+            <p className="mt-4 max-w-[28rem] text-base leading-6 text-ink-muted">
+              {site.summary} {site.availability}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 md:col-span-6 md:pl-8">
+            <div>
+              <p className="text-[0.625rem] leading-[0.9375rem] font-bold tracking-[0.1em] uppercase text-ink-muted">
+                Directory
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {sections.map((s) => (
+                  <li key={s.id}>
+                    <a href={`#${s.id}`} className={footerLink}>
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-[0.625rem] leading-[0.9375rem] font-bold tracking-[0.1em] uppercase text-ink-muted">
+                Connect
+              </p>
+              <ul className="mt-3 space-y-2.5">
+                {connect.map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className={footerLink}
+                    >
+                      {l.label} <Arrow />
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={`tel:${site.phoneHref}`} className={footerLink}>
+                    {site.phone}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${site.email}`} className="eyebrow link-underline tracking-[0.05em]">
+                    Email <Arrow />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-4 border-t border-rule-strong pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[0.6875rem] leading-[1.03rem] font-normal tracking-[0.05em] uppercase text-ink-muted">
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+          <a href="#top" className="text-[0.6875rem] leading-[1.03rem] font-normal tracking-[0.05em] uppercase text-ink-muted link-underline hover:text-accent">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
     </footer>
   );
 }
 
-/** Small external-link mark, kept out of the accessible name. */
-function Ext() {
+/* -------------------------------------------------------------------------- */
+
+/** Two-digit cell number, e.g. "01". */
+function CellNumber({ n }: { n: number }) {
   return (
-    <svg
-      viewBox="0 0 12 12"
-      aria-hidden="true"
-      className="ml-1 inline-block size-[0.6em] -translate-y-[0.35em] opacity-55"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3.5 8.5 8.5 3.5M4 3.5h4.5V8" />
-    </svg>
+    <span aria-hidden="true" className="eyebrow block pb-4">
+      {String(n).padStart(2, "0")}
+    </span>
   );
+}
+
+/** External-link arrow, kept out of the accessible name. */
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
 }

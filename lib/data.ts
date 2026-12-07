@@ -10,8 +10,15 @@
 export const site = {
   name: "Abdul Rasheed",
   role: "Full-stack developer",
-  location: "Rawalpindi, Pakistan",
-  // Shown under the name. Keep it to two or three short sentences.
+  location: "Islamabad, Pakistan",
+  // Large gradient line under the name in the hero.
+  headline: "Full-stack developer building AI-powered web products.",
+  // One sentence under the headline in the hero.
+  summary:
+    "I build web applications end to end, from the database to the interface to the deploy, and increasingly wire language models into them.",
+  // Shown in the hero's code card.
+  featuredStack: ["React", "Next.js", "Node.js", "PostgreSQL"],
+  // Shown in the About section. Keep it to two or three short sentences.
   intro:
     "I build web applications end to end — the APIs and data models underneath, the interfaces on top, and the pipelines that put them in production. Most of my recent work wires language models into that stack: retrieval over a company’s own documents, extraction from messy files, and generation that holds up in a product.",
   availability: "Open to full-stack and frontend roles.",
@@ -20,7 +27,7 @@ export const site = {
   // Keep in E.164 form, no spaces — used for the tel: link.
   phoneHref: "+923315869214",
   links: {
-    github: "", // e.g. "https://github.com/your-username"
+    github: "https://github.com/Rasheed-987",
     linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
     resume: "", // e.g. "/Abdul_Rasheed_CV.pdf" after putting the PDF in /public
   },
@@ -40,7 +47,7 @@ export const experience: Role[] = [
   {
     company: "Mative",
     position: "Full-stack developer",
-    place: "Rawalpindi",
+    place: "Islamabad",
     period: "August 2025 – present",
     gutter: "2025 – now",
     points: [
@@ -221,11 +228,31 @@ export const certifications: Certificate[] = [
   },
 ];
 
+export type Focus = { title: string; body: string };
+
+/** The numbered three-column grid near the top of the page. */
+export const focus: Focus[] = [
+  {
+    title: "Frontend & interfaces",
+    body:
+      "React and Next.js interfaces that hold together from phone to desktop: component structure, state management, right-to-left layouts, and motion that doesn’t make the page slow.",
+  },
+  {
+    title: "Backend & AI features",
+    body:
+      "APIs and data models in Node.js, Express, and Flask over PostgreSQL and MongoDB, with retrieval, document extraction, and generation built into the product instead of bolted on.",
+  },
+  {
+    title: "Infrastructure & deploys",
+    body:
+      "Containerised builds, CI/CD, staging and production environments on AWS EC2, Vercel, and Google Cloud, and monitoring once a release is live.",
+  },
+];
+
 export const sections = [
-  { id: "intro", label: "Intro" },
-  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "journey", label: "Journey" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ] as const;

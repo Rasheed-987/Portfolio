@@ -3,43 +3,56 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Palette. Light mode is a cool grey-green paper with a green-black ink and a
-   single deep emerald for anything you can act on. Dark mode inverts to a
-   near-black green with a mint accent. Change the six values in each block to
-   recolour the whole site.
+   Palette. Change the values in each block to recolour the whole site.
 --------------------------------------------------------------------------- */
 :root {
-  --paper: #edf0ec;
-  --raised: #f8faf7;
-  --ink: #121a16;
-  --ink-soft: #46544e;
-  --rule: #cdd5cd;
-  --accent: #0c6448;
-  --accent-soft: #0c644814;
+  --paper: #f3f7fb;
+  --raised: #f3f7fb;
+  --sunken: #e8f0f8;
+  --ink: #152536;
+  --ink-soft: #657085;
+  --ink-muted: rgb(21 37 54 / 0.8);
+  --rule: rgb(221 229 236 / 0.4);
+  --rule-strong: rgb(221 229 236 / 0.6);
+  --accent: #1b3a5c;
+  --accent-soft: rgb(27 58 92 / 0.08);
+  --on-accent: #ffffff;
+  --texture-opacity: 1;
 }
 
 .dark {
-  --paper: #0e1311;
-  --raised: #161d1a;
-  --ink: #e7ece7;
-  --ink-soft: #94a29b;
-  --rule: #28322e;
-  --accent: #4ad9a4;
-  --accent-soft: #4ad9a41f;
+  --paper: #0d1520;
+  --raised: #111b28;
+  --sunken: #0a111a;
+  --ink: #e6edf5;
+  --ink-soft: #9aa7b8;
+  --ink-muted: rgb(230 237 245 / 0.8);
+  --rule: rgb(148 170 195 / 0.14);
+  --rule-strong: rgb(148 170 195 / 0.22);
+  --accent: #a9c8ea;
+  --accent-soft: rgb(169 200 234 / 0.1);
+  --on-accent: #0d1520;
+  --texture-opacity: 0.12;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
   --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
-    sans-serif;
-  --font-body: "Literata Variable", ui-serif, Georgia, serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas,
+    monospace;
 }
 
 @layer base {
@@ -55,51 +68,106 @@
   body {
     background-color: var(--paper);
     color: var(--ink);
-    font-family: var(--font-body);
-    font-synthesis-weight: none;
+    font-family: var(--font-sans);
+    font-weight: 300;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
     background-color: var(--accent);
-    color: var(--paper);
+    color: var(--on-accent);
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 
-  /* Anchor targets clear the sticky top bar */
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 2rem;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Links. A thin rule that thickens and takes the accent on hover, instead of
-   a colour change alone.
+   Type
 --------------------------------------------------------------------------- */
-@utility link {
-  color: var(--ink);
+
+/* Fraunces with its "wonky" letterforms on, as in the design. */
+@utility serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+/* Small bold capitals: navigation, card numbers, primary links. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Small capitals for dates and places. */
+@utility meta {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+--------------------------------------------------------------------------- */
+
+/* Square panel with a hairline border. */
+@utility panel {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--raised);
+  border: 1px solid var(--rule);
+}
+
+/* Tiny boxed label, e.g. a technology on a project. */
+@utility tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  line-height: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background-color: var(--raised);
+  border: 1px solid var(--rule-strong);
+}
+
+/* Grid whose 1px gaps draw the dividing lines between cells. */
+@utility hairline-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--rule);
+  border: 1px solid var(--rule);
+}
+
+@utility link-underline {
   text-decoration-line: underline;
-  text-decoration-color: var(--rule);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  transition: color 160ms ease, text-decoration-color 160ms ease,
-    text-decoration-thickness 160ms ease;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease, color 160ms ease;
 
   &:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   One orchestrated page-load reveal, used only in the opening block.
+   Page-load reveal for the header
 --------------------------------------------------------------------------- */
 @keyframes settle {
   from {
@@ -113,7 +181,7 @@
 }
 
 .settle {
-  animation: settle 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: settle 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,6 +194,8 @@
   *,
   *::before,
   *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
   }
 }
